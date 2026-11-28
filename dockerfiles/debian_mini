@@ -23,3 +23,55 @@ WORKDIR /home/user/
 ENV HOME="/home/user" TERM="xterm" USER="user" SHELL="/bin/bash" EDITOR="vim" LANG="C.UTF-8"
 RUN echo 'root:password' | chpasswd
 CMD [ "/bin/bash" ]
+
+FROM --platform=linux/386 debian:bookworm
+
+ARG DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y \
+    apt-utils \
+    gcc \
+    python3 \
+    python3-pip \
+    vim \
+    nano \
+    unzip \
+    ruby \
+    nodejs \
+    fakeroot \
+    dbus \
+    whiptail \
+    hexedit \
+    patch \
+    wamerican \
+    ucf \
+    manpages \
+    file \
+    luajit \
+    make \
+    lua5.3 \
+    dialog \
+    curl \
+    wget \
+    less \
+    cowsay \
+    netcat-openbsd \
+    git \
+    htop \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN useradd -m -s /bin/bash user
+
+COPY --chown=user:user ./examples /home/user/examples
+
+WORKDIR /home/user/
+
+ENV HOME="/home/user" \
+    TERM="xterm" \
+    USER="user" \
+    SHELL="/bin/bash" \
+    EDITOR="nano" \
+    LANG="C.UTF-8"
+
+CMD ["/bin/bash"]
