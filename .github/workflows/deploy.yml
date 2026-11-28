@@ -89,7 +89,7 @@ jobs:
 
   build:
     needs: guard_clause # Dependency
-    runs-on: ubuntu-latest # Image to run the worker on.
+    runs-on: ubuntu-24.04 # Pin build runner for predictable Docker networking.
 
     env:
       TAG: "ext2-webvm-base-image" # Tag of docker image.
@@ -113,7 +113,7 @@ jobs:
       - run: sudo mkdir -p $DEPLOY_DIR
 
       # Build the i386 Dockerfile image.
-      - run: docker build . --tag $TAG --file ${{ github.event.inputs.DOCKERFILE_PATH }} --platform=i386
+      - run: docker build . --network=host --tag $TAG --file ${{ github.event.inputs.DOCKERFILE_PATH }} --platform=linux/386
       
       # Run the docker image so that we can export the container.
       # Run the Docker container with the Google Public DNS nameservers: 8.8.8.8, 8.8.4.4
