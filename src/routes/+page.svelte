@@ -15,7 +15,7 @@ function handleProcessCreated(processCount)
 
 <svelte:head><title>Abenamar-Linux | Lab 2.0</title></svelte:head>
 
-<WebVM configObj={configObj} processCallback={handleProcessCreated} cacheId="blocks_terminal">
+<WebVM configObj={configObj} processCallback={handleProcessCreated} cacheId="blocks_terminal_v2_lab">
 	<p>Looking for a complete desktop experience? Try the new <a class="underline" href="/alpine.html" target="_blank">Alpine Linux</a> graphical WebVM</p>
 </WebVM>
 
