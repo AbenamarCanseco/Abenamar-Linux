@@ -1,7 +1,7 @@
 FROM --platform=linux/386 debian:bookworm
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    ca-certificates gcc libc6-dev python3 vim-tiny nano unzip \
+    ca-certificates gcc g++ libc6-dev python3 vim-tiny nano unzip \
     ruby nodejs fakeroot dbus whiptail hexedit patch wamerican \
     ucf manpages file luajit make lua5.3 dialog curl wget less \
     cowsay netcat-openbsd git htop \
